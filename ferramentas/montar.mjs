@@ -246,7 +246,11 @@ fs.writeFileSync(OUT + 'index.html', inicio);
 
 // ---------- Dance Lives e Contato (só menu e rodapé) ----------
 fs.writeFileSync(OUT + 'dance-lives.html', comum(ler('dance-lives'), 'dance-lives'));
-fs.writeFileSync(OUT + 'contato.html', comum(ler('contato'), 'contato'));
+// Contato: sem o cartão "Endereço" (pedido do dono, 13/10/2026); ficam WhatsApp e e-mail lado a lado
+let contato = comum(ler('contato'), 'contato');
+contato = trocar(contato, /\n\s*<div class="ct-card reveal" data-d="3">\s*<span class="ct-label" data-i18n="ct_label_address">[\s\S]*?<\/div>\s*<\/div>/, '', 'cartão do endereço');
+contato = trocar(contato, '</style>', '.page-contato .ct-grid{ grid-template-columns:repeat(2, 1fr); }\n@media (max-width:900px){ .page-contato .ct-grid{ grid-template-columns:1fr; } }\n</style>', 'grade do contato');
+fs.writeFileSync(OUT + 'contato.html', contato);
 
 // ---------- Ecommerce: "em breve" ----------
 let eco = comum(ler('ecommerce'), 'ecommerce');
